@@ -4,7 +4,8 @@ let cache: SpecimenManifest | null = null;
 
 export async function loadManifest(): Promise<SpecimenManifest> {
   if (cache) return cache;
-  const res = await fetch('/specimens.json');
+  const url = `${import.meta.env.BASE_URL}specimens.json`;
+  const res = await fetch(url);
   if (!res.ok) throw new Error('Failed to load specimens.json');
   cache = (await res.json()) as SpecimenManifest;
   return cache;
