@@ -554,6 +554,239 @@ a {
   font-size: 0.95rem;
 }
 
+.footer-credit {
+  color: var(--green);
+  text-transform: lowercase;
+}
+
+.view-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* —— Home hub —— */
+.home-layout .home-top {
+  justify-content: space-between;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 6vw, 64px) clamp(16px, 4vw, 32px);
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.home-tag {
+  font-family: var(--term);
+  font-size: 1.2rem;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+
+.home-title {
+  font-family: var(--pix);
+  font-size: clamp(0.75rem, 3.5vw, 1rem);
+  letter-spacing: 0.12em;
+  color: var(--green);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.home-lead {
+  font-family: var(--term);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  color: var(--ink-dim);
+  max-width: 52ch;
+  margin-bottom: 36px;
+  line-height: 1.45;
+}
+
+.mode-picker {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 640px;
+}
+
+@media (min-width: 640px) {
+  .mode-picker {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 20px;
+  text-align: left;
+  background: var(--panel);
+  border: 2px solid var(--grid);
+  cursor: pointer;
+  color: var(--ink);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.1s;
+  min-height: 44px;
+}
+
+.mode-card:hover,
+.mode-card:focus-visible {
+  border-color: var(--green);
+  box-shadow: 0 0 24px rgba(126, 224, 126, 0.15);
+  outline: none;
+}
+
+.mode-card:active {
+  transform: scale(0.98);
+}
+
+.mode-card-tag {
+  font-family: var(--pix);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  color: var(--neon);
+}
+
+.mode-card-name {
+  font-family: var(--pix);
+  font-size: clamp(0.55rem, 2.5vw, 0.65rem);
+  letter-spacing: 0.08em;
+  color: var(--green);
+  line-height: 1.5;
+}
+
+.mode-card-desc {
+  font-family: var(--term);
+  font-size: 1.15rem;
+  color: var(--ink-dim);
+  line-height: 1.35;
+}
+
+.home-top .brand {
+  font-family: var(--pix);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-top .brand .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* —— Memory board —— */
+.memory-board-wrap {
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mem-cols, 4), minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  max-width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 2px solid var(--grid);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg2);
+}
+
+.memory-card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--panel), var(--bg));
+  border-color: var(--card-phos, var(--green));
+}
+
+.mem-back-glyph {
+  font-family: var(--pix);
+  font-size: 1.2rem;
+  color: var(--card-phos, var(--green));
+  opacity: 0.7;
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-color: var(--card-phos, var(--green));
+}
+
+.memory-card-front img {
+  width: 88%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px var(--card-phos, var(--green)));
+}
+
+.memory-card-lab {
+  font-family: var(--term);
+  font-size: 0.85rem;
+  color: var(--card-phos, var(--green));
+  margin-top: 2px;
+}
+
+.memory-card.matched .memory-card-face {
+  opacity: 0.55;
+  box-shadow: 0 0 12px var(--card-phos, var(--green));
+}
+
+.memory-card:not(.flipped):not(.matched):hover .memory-card-back {
+  box-shadow: 0 0 16px rgba(126, 224, 126, 0.2);
+}
+
 .win-overlay {
   position: fixed;
   inset: 0;
@@ -732,7 +965,8 @@ body.win-active .reference-guide {
 }
 
 @media (min-width: 900px) {
-  .menu-btn {
+  .menu-btn#archiveToggle,
+  #archiveToggle {
     display: none;
   }
 

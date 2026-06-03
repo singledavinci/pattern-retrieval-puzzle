@@ -176,7 +176,9 @@ export function parseUrlState(): {
   size: number;
   mode: PuzzleMode;
 } {
-  const p = new URLSearchParams(location.search);
+  const hash = location.hash;
+  const q = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
+  const p = new URLSearchParams(q || location.search);
   const id = p.get('id');
   const size = Math.min(6, Math.max(3, parseInt(p.get('size') || '4', 10) || 4));
   const mode = p.get('mode') === 'swap' ? 'swap' : 'slide';
@@ -184,9 +186,9 @@ export function parseUrlState(): {
 }
 
 export function writeUrlState(id: string, size: number, mode: PuzzleMode): void {
-  const url = new URL(location.href);
-  url.searchParams.set('id', id.replace(/\.html$/, ''));
-  url.searchParams.set('size', String(size));
-  url.searchParams.set('mode', mode);
-  history.replaceState(null, '', url);
+  const p = new URLSearchParams();
+  p.set('id', id.replace(/\.html$/, ''));
+  p.set('size', String(size));
+  p.set('mode', mode);
+  location.hash = `#/puzzle?${p.toString()}`;
 }

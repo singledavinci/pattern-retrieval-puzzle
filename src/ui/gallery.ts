@@ -24,6 +24,7 @@ const FAMILIES: { id: FamilyFilter; label: string }[] = [
 
 export interface GalleryCallbacks {
   onSelect: (specimen: Specimen) => void;
+  onPoolChange?: (filter: FamilyFilter, query: string) => void;
 }
 
 interface Runner {
@@ -80,6 +81,7 @@ export class SpecimenGallery {
     this.root.querySelector('.gallery-search')?.addEventListener('input', (e) => {
       this.query = (e.target as HTMLInputElement).value;
       this.build();
+      this.cb.onPoolChange?.(this.filter, this.query);
     });
 
     this.startLoop();
@@ -103,6 +105,11 @@ export class SpecimenGallery {
       el.classList.toggle('on', (el as HTMLElement).dataset.c === filter);
     });
     this.build();
+    this.cb.onPoolChange?.(this.filter, this.query);
+  }
+
+  getPool(): { filter: FamilyFilter; query: string } {
+    return { filter: this.filter, query: this.query };
   }
 
   build(): void {
